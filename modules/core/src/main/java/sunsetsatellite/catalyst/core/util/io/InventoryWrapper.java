@@ -155,6 +155,9 @@ public class InventoryWrapper implements IItemStackList {
 		while (actualAmount < amount && index != -1) {
 			ItemStack stack = remove(index, amount - actualAmount, strict, unlimited);
 			if (stack != null) {
+				if(stack.stackSize <= 0){
+					break;
+				}
 				stacks.add(stack);
 				actualAmount += stack.stackSize;
 			}

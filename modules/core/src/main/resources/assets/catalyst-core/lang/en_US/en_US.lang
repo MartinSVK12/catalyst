@@ -7,5 +7,6 @@ gui.options.page.catalyst.category.effects=Effects
 gui.options.page.catalyst.category.multipart=Multipart
 
 options.catalyst-core.showNetworkRender=Show Network Render
+options.catalyst-core.alwaysShowSlotIDs=Always Show Slot IDs
 
 material.catalyst-core.unknown.name=Unknown

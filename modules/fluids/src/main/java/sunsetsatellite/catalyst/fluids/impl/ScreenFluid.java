@@ -9,6 +9,7 @@ import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.client.render.renderer.State;
 import net.minecraft.core.net.command.TextFormatting;
 import org.lwjgl.input.Keyboard;
+import sunsetsatellite.catalyst.CatalystClient;
 import sunsetsatellite.catalyst.fluids.interfaces.mixin.FluidPickupController;
 import sunsetsatellite.catalyst.fluids.util.SlotFluid;
 
@@ -54,7 +55,7 @@ public class ScreenFluid extends ScreenContainerAbstract {
 		if (slot != null && slot.hasStack()) {
 			boolean showDescription = GameSettings.ITEM_DESCRIPTIONS.value == ALWAYS_SHOW || GameSettings.KEY_DESCRIPTION.isPressed();
 			List<String> list = Arrays.stream(tooltipElement.getTooltipText(slot.getFluidStack().toItemStack(), showDescription).split("\n")).collect(Collectors.toList());
-			if(debug){
+			if(debug || CatalystClient.alwaysShowSlotIDsOption.value){
 				list.add(1,TextFormatting.LIGHT_GRAY + "Slot ID: " + slot.slotIndex);
 			}
 			String str = String.join("\n", list);
@@ -62,7 +63,7 @@ public class ScreenFluid extends ScreenContainerAbstract {
 			GLRenderer.setColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 			tooltipElement.render(str, mx - centerX, my - centerY, 8, -8);
 		} else if (slot != null && !slot.hasStack()) {
-			String str = TextFormatting.WHITE + "Empty\n" + (debug ? TextFormatting.LIGHT_GRAY+"Slot ID: "+slot.slotIndex+"\n" : "") + TextFormatting.GRAY + "0" + " / " + fluidSlots.fluidInventory.getFluidCapacityForSlot(slot.slotIndex) + TextFormatting.RESET;
+			String str = TextFormatting.WHITE + "Empty\n" + ((debug || CatalystClient.alwaysShowSlotIDsOption.value) ? TextFormatting.LIGHT_GRAY+"Slot ID: "+slot.slotIndex+"\n" : "") + TextFormatting.GRAY + "0" + " / " + fluidSlots.fluidInventory.getFluidCapacityForSlot(slot.slotIndex) + TextFormatting.RESET;
 			GLRenderer.setColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 			tooltipElement.render(str, mx - centerX, my - centerY, 8, -8);
 		}

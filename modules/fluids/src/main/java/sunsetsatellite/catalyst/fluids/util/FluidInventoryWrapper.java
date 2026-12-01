@@ -151,6 +151,7 @@ public class FluidInventoryWrapper implements IFluidStackList {
 		while (actualAmount < amount && index != -1) {
 			FluidStack stack = remove(index, amount - actualAmount, strict);
 			if (stack != null) {
+				if(stack.amount <= 0) break;
 				stacks.add(stack);
 				actualAmount += stack.amount;
 			}

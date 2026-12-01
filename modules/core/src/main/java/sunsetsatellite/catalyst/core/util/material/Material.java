@@ -1,5 +1,7 @@
 package sunsetsatellite.catalyst.core.util.material;
 
+import net.minecraft.core.item.IItemConvertible;
+import net.minecraft.core.item.Item;
 import sunsetsatellite.catalyst.Catalyst;
 
 import java.util.*;
@@ -10,6 +12,7 @@ import static sunsetsatellite.catalyst.Catalyst.MOD_ID;
 
 public record Material(int id, String modId, String lang, int color, Element element, List<MaterialStack> components, Map<MaterialAttribute<?>,MaterialProperty<?>> properties) {
 
+	public static final Map<Item, Material> ITEM_MATERIALS = new HashMap<>();
 	public static final Map<Integer, Material> MATERIALS = new HashMap<>();
 	public static final Material UNKNOWN = new Material.Builder(0, MOD_ID,"unknown").build();
 

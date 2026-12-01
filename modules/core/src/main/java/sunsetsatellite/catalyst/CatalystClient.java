@@ -27,11 +27,12 @@ public class CatalystClient implements ClientModInitializer {
 	public static OptionsCategory multipartCategory;
 
 	public static OptionBoolean networkRenderOption = new OptionBoolean("catalyst-core.showNetworkRender", false);
-
+	public static OptionBoolean alwaysShowSlotIDsOption = new OptionBoolean("catalyst-core.alwaysShowSlotIDs", false);
 
 	@Override
 	public void onInitializeClient() {
 		GameSettings.register(networkRenderOption);
+		GameSettings.register(alwaysShowSlotIDsOption);
 		ClientEvents.AFTER_CLIENT_START.listen(Key.of(Catalyst.MOD_ID),this::afterClientStart);
 	}
 
@@ -39,6 +40,7 @@ public class CatalystClient implements ClientModInitializer {
 		optionsPage = new OptionsPage("gui.options.page.catalyst", Items.DUST_REDSTONE.getDefaultStack());
 		coreCategory = new OptionsCategory("gui.options.page.catalyst.category.core");
 		coreCategory.withComponent(new BooleanOptionComponent(networkRenderOption));
+		coreCategory.withComponent(new BooleanOptionComponent(alwaysShowSlotIDsOption));
 		fluidsCategory = new OptionsCategory("gui.options.page.catalyst.category.fluids");
 		energyCategory = new OptionsCategory("gui.options.page.catalyst.category.energy");
 		multiblocksCategory = new OptionsCategory("gui.options.page.catalyst.category.multiblocks");
