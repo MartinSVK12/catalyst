@@ -330,10 +330,28 @@ public class ItemStackList implements IItemStackList, Iterable<ItemStack> {
 
 	@Override
 	public int find(int id, int meta, CompoundTag data) {
-		for (int i = 0; i < contents.size(); i++) {
-			ItemStack content = contents.get(i);
+		List<ItemStack> list = getStacks();
+		for (int i = 0; i < list.size(); i++) {
+			ItemStack content = list.get(i);
 			if ((content.getMetadata() == meta || meta == -1) && content.itemID == id) {
-				return i;
+				if(data == null) {
+					return i;
+				} else {
+					Map<String, Tag<?>> otherEntries = content.getData().getValue();
+					boolean failed = false;
+					for (Map.Entry<String, Tag<?>> entry : data.getValue().entrySet()) {
+						if(!otherEntries.containsKey(entry.getKey())){
+							failed = true;
+							break;
+						} else {
+							if(!otherEntries.get(entry.getKey()).equals(entry.getValue())){
+								failed = true;
+								break;
+							}
+						}
+					}
+					if(!failed) return i;
+				}
 			}
 		}
 		return -1;

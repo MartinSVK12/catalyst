@@ -1,6 +1,7 @@
 package sunsetsatellite.catalyst.core.util.io;
 
 import com.mojang.nbt.tags.CompoundTag;
+import com.mojang.nbt.tags.Tag;
 import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.Container;
@@ -8,10 +9,7 @@ import net.minecraft.core.world.World;
 import org.jetbrains.annotations.UnmodifiableView;
 import sunsetsatellite.catalyst.Catalyst;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class InventoryWrapper implements IItemStackList {
 
@@ -312,12 +310,27 @@ public class InventoryWrapper implements IItemStackList {
 
 	@Override
 	public int find(int id, int meta, CompoundTag data) {
-		List<ItemStack> stacks = Catalyst.collectStacks(connected);
-		for (int i = 0; i < stacks.size(); i++) {
-			if (stacks.get(i) == null) continue;
-			if (stacks.get(i).itemID == id && (stacks.get(i).getMetadata() == meta || meta == -1)) {
-				if (stacks.get(i).getData().equals(data) || data == null) {
+		List<ItemStack> list = getStacks();
+		for (int i = 0; i < list.size(); i++) {
+			ItemStack content = list.get(i);
+			if ((content.getMetadata() == meta || meta == -1) && content.itemID == id) {
+				if(data == null) {
 					return i;
+				} else {
+					Map<String, Tag<?>> otherEntries = content.getData().getValue();
+					boolean failed = false;
+					for (Map.Entry<String, Tag<?>> entry : data.getValue().entrySet()) {
+						if(!otherEntries.containsKey(entry.getKey())){
+							failed = true;
+							break;
+						} else {
+							if(!otherEntries.get(entry.getKey()).equals(entry.getValue())){
+								failed = true;
+								break;
+							}
+						}
+					}
+					if(!failed) return i;
 				}
 			}
 		}
