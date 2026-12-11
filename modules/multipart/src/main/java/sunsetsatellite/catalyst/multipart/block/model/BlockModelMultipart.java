@@ -55,6 +55,7 @@ public class BlockModelMultipart extends BlockModelGeneric<BlockLogicMultipart> 
 		super(block, EMPTY);
 	}
 
+	@SuppressWarnings("DuplicateBranchesInSwitch")
 	@Override
 	public boolean renderAttached(@NotNull TessellatorGeneral tessellator, @NotNull WorldSource worldSource, @NotNull TilePosc tilePos, boolean cullFaces, @Nullable IconCoordinate overrideTexture) {
 		TileEntity tile = worldSource.getTileEntity(tilePos);
@@ -68,10 +69,10 @@ public class BlockModelMultipart extends BlockModelGeneric<BlockLogicMultipart> 
 				BlockModelMojangData model = getMultipartModel(id, direction, part, textures);
 				switch (direction) {
 					case UP -> {
-						model.asModel().renderAttached(this, tessellator, worldSource, tilePos, 1, 0, 0, 0, 0, 0, false, cullFaces, overrideTexture);
+						model.asModel().renderAttached(this, tessellator, worldSource, tilePos, 1, 2, 0, 0, 0, 0, false, cullFaces, overrideTexture);
 					}
 					case DOWN -> {
-						model.asModel().renderAttached(this, tessellator, worldSource, tilePos, -1, 0, 0, 0, 0, 0, false, cullFaces, overrideTexture);
+						model.asModel().renderAttached(this, tessellator, worldSource, tilePos, -1, 0,0, 0, 0, 0, false, cullFaces, overrideTexture);
 					}
 					case NORTH -> {
 						model.asModel().renderAttached(this, tessellator, worldSource, tilePos, 0, 0, 0, 0, 0, 0, false, cullFaces, overrideTexture);
