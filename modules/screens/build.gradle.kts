@@ -4,6 +4,7 @@ import groovy.util.Node
 import groovy.xml.XmlParser
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.net.URI
 import java.net.URL
 
 plugins {
@@ -30,6 +31,21 @@ loom {
 lwjgl {
 	version = libs.versions.lwjgl
 	implementation(Preset.MINIMAL_OPENGL)
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = URI("https://api.modrinth.com/maven")
+			}
+		}
+		// forRepositories(fg.repository) // Uncomment when using ForgeGradle
+		filter {
+			includeGroup("maven.modrinth")
+		}
+	}
 }
 
 dependencies {

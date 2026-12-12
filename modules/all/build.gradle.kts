@@ -7,6 +7,7 @@ import org.kohsuke.github.GHReleaseBuilder
 import org.kohsuke.github.GitHub
 
 import java.io.IOException
+import java.net.URI
 import java.net.URL
 import java.nio.file.Files
 
@@ -45,6 +46,21 @@ loom {
 lwjgl {
 	version = libs.versions.lwjgl
 	implementation(Preset.MINIMAL_OPENGL)
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = URI("https://api.modrinth.com/maven")
+			}
+		}
+		// forRepositories(fg.repository) // Uncomment when using ForgeGradle
+		filter {
+			includeGroup("maven.modrinth")
+		}
+	}
 }
 
 dependencies {

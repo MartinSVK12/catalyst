@@ -5,6 +5,7 @@ import groovy.xml.XmlParser
 import org.gradle.internal.declarativedsl.language.Literal
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.net.URI
 import java.net.URL
 
 plugins {
@@ -32,6 +33,21 @@ lwjgl {
 	implementation(Preset.MINIMAL_OPENGL)
 }
 
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = URI("https://api.modrinth.com/maven")
+			}
+		}
+		// forRepositories(fg.repository) // Uncomment when using ForgeGradle
+		filter {
+			includeGroup("maven.modrinth")
+		}
+	}
+}
+
 dependencies {
     minecraft("::${libs.versions.bta.get()}")
 	include(libs.commonsLang3)
@@ -41,7 +57,8 @@ dependencies {
 		implementation(files("../../libs/tmb-3.0.0.jar"))
 	}*/
 	implementation(project(":catalyst-core"))
-	implementation(project(":bemi"))
+	implementation("maven.modrinth:YgNyvOLo:XPIf9Vw9") //bemi
+	//implementation(project(":bemi"))
 	//compileOnly("org.luaj:luaj-jse:3.0.1")
 	//implementation(files("../../libs/btatweaker-1.2.0+8.0.1.jar"))
 	//implementation()

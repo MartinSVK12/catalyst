@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
 	java
 }
@@ -65,6 +67,18 @@ subprojects {
 		ivy("https://piston-data.mojang.com") {
 			patternLayout { artifact("v1/[organisation]/[revision]/[module].jar") }
 			metadataSources { artifact() }
+		}
+		exclusiveContent {
+			forRepository {
+				maven {
+					name = "Modrinth"
+					url = URI("https://api.modrinth.com/maven")
+				}
+			}
+			// forRepositories(fg.repository) // Uncomment when using ForgeGradle
+			filter {
+				includeGroup("maven.modrinth")
+			}
 		}
 	}
 
