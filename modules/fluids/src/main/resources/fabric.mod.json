@@ -18,8 +18,8 @@
 		"main": [
 			"sunsetsatellite.catalyst.CatalystFluids"
 		],
-		"gatherTMBPlugins": [
-			"sunsetsatellite.catalyst.fluids.api.impl.tmb.TMBFluidPlugin"
+		"emi": [
+			"sunsetsatellite.catalyst.fluids.api.impl.bemi.bEMIFluidPlugin"
 		]
 	},
 	"mixins": [
