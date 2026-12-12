@@ -100,7 +100,7 @@ publishing {
 }
 
 fun checkVersion(group: String, name: String, version: String): Boolean {
-	return !(rootProject.property("check_versions") as String).toBoolean() || try {
+	return !(rootProject.property("check_versions")  as String).toBoolean() || try {
 		val xml = URL("https://maven.thesignalumproject.net/releases/$group/$name/maven-metadata.xml").readText()
 		val metadata = XmlParser().parseText(xml)
 
@@ -110,6 +110,7 @@ fun checkVersion(group: String, name: String, version: String): Boolean {
 			System.err.println("Version $version of $group.$name already exists!")
 			false
 		} else {
+			System.out.println("Version $version of $group.$name ready to release!")
 			true
 		}
 	} catch (e: IOException) {
