@@ -28,12 +28,12 @@ public class InventoryWrapper implements IItemStackList {
 		for (int i = 0; i < connected.getContainerSize(); i++) {
 			ItemStack invStack = connected.getItem(i);
 			if (invStack == null) {
-				int amount = Math.min(stack.stackSize, stack.getMaxStackSize(connected));
+				int amount = (int) Catalyst.multiMin(stack.stackSize, stack.getMaxStackSize(connected), connected.getMaxStackSize());
 				n -= amount;
 				connected.setItem(i, stack.splitStack(amount));
 				if (n <= 0) break;
 			} else if (invStack.isItemEqual(stack)) {
-				int remaining = Math.min(n, invStack.getMaxStackSize(connected) - invStack.stackSize);
+				int remaining = (int) Catalyst.multiMin(n, invStack.getMaxStackSize(connected) - invStack.stackSize, connected.getMaxStackSize());
 				n -= remaining;
 				invStack.stackSize += remaining;
 				if (n <= 0) break;
@@ -53,11 +53,11 @@ public class InventoryWrapper implements IItemStackList {
 
 		ItemStack invStack = connected.getItem(index);
 		if (invStack == null) {
-			ItemStack split = stack.splitStack(Math.min(stack.stackSize, stack.getMaxStackSize(connected)));
+			ItemStack split = stack.splitStack((int) Catalyst.multiMin(stack.stackSize, stack.getMaxStackSize(connected), connected.getMaxStackSize()));
 			connected.setItem(index, split);
 			return stack.stackSize <= 0 ? null : stack;
 		} else if (invStack.isItemEqual(stack)) {
-			int remaining = Math.min(stack.stackSize, invStack.getMaxStackSize(connected) - invStack.stackSize);
+			int remaining = (int) Catalyst.multiMin(stack.stackSize, invStack.getMaxStackSize(connected) - invStack.stackSize, connected.getMaxStackSize());
 			ItemStack split = stack.splitStack(remaining);
 			invStack.stackSize += split.stackSize;
 			return stack.stackSize <= 0 ? null : stack;

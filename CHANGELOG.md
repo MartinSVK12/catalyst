@@ -1,3 +1,1 @@
-- Only the required data of item stacks is checked now instead of all, fixes interactions with buckets for example.
-- The top face of a multipart is no longer rotated incorrectly.
-- Removed TMB compatibility in favor of bEMI.
+- Fixed an issue where the remainder of items that was above the maximum stack size would be deleted when adding to an inventory using inventory wrappers.
