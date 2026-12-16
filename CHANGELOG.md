@@ -1,1 +1,1 @@
-- Fixed an issue where the remainder of items that was above the maximum stack size would be deleted when adding to an inventory using inventory wrappers.
+- Fixed an issue that could cause the game to freeze.
