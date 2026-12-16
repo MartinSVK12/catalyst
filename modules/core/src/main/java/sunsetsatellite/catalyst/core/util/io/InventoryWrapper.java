@@ -159,6 +159,7 @@ public class InventoryWrapper implements IItemStackList {
 				stacks.add(stack);
 				actualAmount += stack.stackSize;
 			}
+			if(stack == null) break;
 			index = find(id, meta, data);
 		}
 		stacks = Catalyst.condenseItemList(stacks);
@@ -269,8 +270,8 @@ public class InventoryWrapper implements IItemStackList {
 
 	@Override
 	public boolean containsAtLeast(List<ItemStack> comparedTo) {
-		List<ItemStack> networkItems = getStacks();
-		return networkItems.stream().filter(Objects::nonNull)
+		List<ItemStack> stacks = getStacks();
+		return stacks.stream().filter(Objects::nonNull)
 			.anyMatch((networkStack) -> comparedTo.stream().filter(Objects::nonNull)
 				.anyMatch((comparedToStack) -> networkStack.isItemEqual(comparedToStack) && networkStack.stackSize >= comparedToStack.stackSize));
 	}
@@ -310,9 +311,10 @@ public class InventoryWrapper implements IItemStackList {
 
 	@Override
 	public int find(int id, int meta, CompoundTag data) {
-		List<ItemStack> list = getStacks();
+		List<ItemStack> list = Catalyst.collectStacks(connected);
 		for (int i = 0; i < list.size(); i++) {
 			ItemStack content = list.get(i);
+			if(content == null) continue;
 			if ((content.getMetadata() == meta || meta == -1) && content.itemID == id) {
 				if(data == null) {
 					return i;

@@ -325,9 +325,9 @@ public class Network {
 	public <T> T findFirst(Vec3i start, Class<T> clazz) {
 		for (Direction dir : Direction.values()) {
 			TileEntity tileEntity = dir.getTileEntity(world, start);
-			if (tileEntity instanceof IConduitTile) {
-				if (((IConduitTile) tileEntity).getConduitCapability() == ConduitCapability.RES_NETWORK) {
-					List<NetworkPath> paths = getPathData(((IConduitTile) tileEntity).getPosition());
+			if (tileEntity instanceof IConduitTile conduit) {
+				if (conduit.getConduitCapability() == ConduitCapability.RES_NETWORK) {
+					List<NetworkPath> paths = getPathData(conduit.getPosition());
 					for (NetworkPath path : paths) {
 						if (clazz.isAssignableFrom(path.target.getClass())) {
 							if (path.target.getPosition().getTileEntity(world) != path.target) continue;
